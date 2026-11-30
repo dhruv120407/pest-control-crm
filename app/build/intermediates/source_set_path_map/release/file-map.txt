@@ -1,0 +1,43 @@
+com.example.pestcontrolapp-jetified-viewpager2-1.1.0-beta02-0 C:\Users\Administrator\.gradle\caches\transforms-3\0cb88bb0e0dc4d24dd4c11c4241d1e72\transformed\jetified-viewpager2-1.1.0-beta02\res
+com.example.pestcontrolapp-jetified-savedstate-1.2.1-1 C:\Users\Administrator\.gradle\caches\transforms-3\0d4e909a914d8475574ddad16264d200\transformed\jetified-savedstate-1.2.1\res
+com.example.pestcontrolapp-lifecycle-livedata-2.6.1-2 C:\Users\Administrator\.gradle\caches\transforms-3\13bb77888549bc777866d96c9eb74392\transformed\lifecycle-livedata-2.6.1\res
+com.example.pestcontrolapp-jetified-lifecycle-viewmodel-savedstate-2.6.1-3 C:\Users\Administrator\.gradle\caches\transforms-3\1473d8e727821614bdf0d531824ea497\transformed\jetified-lifecycle-viewmodel-savedstate-2.6.1\res
+com.example.pestcontrolapp-lifecycle-livedata-core-2.6.1-4 C:\Users\Administrator\.gradle\caches\transforms-3\165b44e5447242630709ee012a41646f\transformed\lifecycle-livedata-core-2.6.1\res
+com.example.pestcontrolapp-coordinatorlayout-1.1.0-5 C:\Users\Administrator\.gradle\caches\transforms-3\170d5f83262b072e91a8b09dfb387f0f\transformed\coordinatorlayout-1.1.0\res
+com.example.pestcontrolapp-recyclerview-1.3.2-6 C:\Users\Administrator\.gradle\caches\transforms-3\1b003e706674b33c3ea355ecb7be90bc\transformed\recyclerview-1.3.2\res
+com.example.pestcontrolapp-jetified-ads-adservices-java-1.0.0-beta05-7 C:\Users\Administrator\.gradle\caches\transforms-3\1cbf822edc25d1f142ef0a73630e3755\transformed\jetified-ads-adservices-java-1.0.0-beta05\res
+com.example.pestcontrolapp-constraintlayout-2.1.4-8 C:\Users\Administrator\.gradle\caches\transforms-3\1d339694f967ac6e0a26eb643ad3416a\transformed\constraintlayout-2.1.4\res
+com.example.pestcontrolapp-browser-1.4.0-9 C:\Users\Administrator\.gradle\caches\transforms-3\38249daad450bc008812603db1392607\transformed\browser-1.4.0\res
+com.example.pestcontrolapp-jetified-emoji2-views-helper-1.2.0-10 C:\Users\Administrator\.gradle\caches\transforms-3\4258185c6a4b3df86f0b41cdff17144b\transformed\jetified-emoji2-views-helper-1.2.0\res
+com.example.pestcontrolapp-jetified-startup-runtime-1.1.1-11 C:\Users\Administrator\.gradle\caches\transforms-3\4df269ac580bf866296cadb392919833\transformed\jetified-startup-runtime-1.1.1\res
+com.example.pestcontrolapp-jetified-core-ktx-1.12.0-12 C:\Users\Administrator\.gradle\caches\transforms-3\4fbbdb863aeca1c26c53bf219c44b531\transformed\jetified-core-ktx-1.12.0\res
+com.example.pestcontrolapp-drawerlayout-1.1.1-13 C:\Users\Administrator\.gradle\caches\transforms-3\6247da2b865136ce959050a5e380ffdf\transformed\drawerlayout-1.1.1\res
+com.example.pestcontrolapp-jetified-appcompat-resources-1.6.1-14 C:\Users\Administrator\.gradle\caches\transforms-3\6d901d3a92e14ab8e7624a5271b014bc\transformed\jetified-appcompat-resources-1.6.1\res
+com.example.pestcontrolapp-jetified-annotation-experimental-1.3.0-15 C:\Users\Administrator\.gradle\caches\transforms-3\7131c250f8c5a3901b11298e16ac2411\transformed\jetified-annotation-experimental-1.3.0\res
+com.example.pestcontrolapp-jetified-play-services-base-18.0.1-16 C:\Users\Administrator\.gradle\caches\transforms-3\7503dcf74e8167794de6f963ac40694d\transformed\jetified-play-services-base-18.0.1\res
+com.example.pestcontrolapp-lifecycle-runtime-2.6.1-17 C:\Users\Administrator\.gradle\caches\transforms-3\80c2d2a611eae4ceaf8ca0608e0c65a4\transformed\lifecycle-runtime-2.6.1\res
+com.example.pestcontrolapp-core-runtime-2.2.0-18 C:\Users\Administrator\.gradle\caches\transforms-3\81aca1eb7ba0cb38fb78f4f6c9a6e5d6\transformed\core-runtime-2.2.0\res
+com.example.pestcontrolapp-jetified-ads-adservices-1.0.0-beta05-19 C:\Users\Administrator\.gradle\caches\transforms-3\953261949451d743fb71e43f464fe767\transformed\jetified-ads-adservices-1.0.0-beta05\res
+com.example.pestcontrolapp-lifecycle-viewmodel-2.6.1-20 C:\Users\Administrator\.gradle\caches\transforms-3\96d3cd40955943a265875233b08d8911\transformed\lifecycle-viewmodel-2.6.1\res
+com.example.pestcontrolapp-cardview-1.0.0-21 C:\Users\Administrator\.gradle\caches\transforms-3\9ee9477485df9f60cd3a80867839c42b\transformed\cardview-1.0.0\res
+com.example.pestcontrolapp-jetified-play-services-measurement-api-21.6.1-22 C:\Users\Administrator\.gradle\caches\transforms-3\9f0876f6d29a86c7b09ab96786268999\transformed\jetified-play-services-measurement-api-21.6.1\res
+com.example.pestcontrolapp-jetified-firebase-common-20.4.2-23 C:\Users\Administrator\.gradle\caches\transforms-3\a40635a6eab12d0401eabe96fce42182\transformed\jetified-firebase-common-20.4.2\res
+com.example.pestcontrolapp-fragment-1.3.6-24 C:\Users\Administrator\.gradle\caches\transforms-3\a693a8822dae16a39f4e984b3a8a122d\transformed\fragment-1.3.6\res
+com.example.pestcontrolapp-core-1.12.0-25 C:\Users\Administrator\.gradle\caches\transforms-3\a95afe514bb5e7afe4a4e20e40bc651b\transformed\core-1.12.0\res
+com.example.pestcontrolapp-jetified-activity-1.8.0-26 C:\Users\Administrator\.gradle\caches\transforms-3\ad818fe351ae93bca090c3e6e54e249c\transformed\jetified-activity-1.8.0\res
+com.example.pestcontrolapp-jetified-lifecycle-process-2.6.1-27 C:\Users\Administrator\.gradle\caches\transforms-3\ae1cae629b851adae06ed6c8a7e05c84\transformed\jetified-lifecycle-process-2.6.1\res
+com.example.pestcontrolapp-appcompat-1.6.1-28 C:\Users\Administrator\.gradle\caches\transforms-3\b4ea808885aaf99372019213c91a59a6\transformed\appcompat-1.6.1\res
+com.example.pestcontrolapp-material-1.11.0-29 C:\Users\Administrator\.gradle\caches\transforms-3\c854a44bba516493918edac5cd8beb91\transformed\material-1.11.0\res
+com.example.pestcontrolapp-transition-1.2.0-30 C:\Users\Administrator\.gradle\caches\transforms-3\ca00deaf21a7652499c37e23e0a6570d\transformed\transition-1.2.0\res
+com.example.pestcontrolapp-jetified-emoji2-1.2.0-31 C:\Users\Administrator\.gradle\caches\transforms-3\d794bc26e903890aa485edefd3239360\transformed\jetified-emoji2-1.2.0\res
+com.example.pestcontrolapp-jetified-profileinstaller-1.3.0-32 C:\Users\Administrator\.gradle\caches\transforms-3\de69fd895783c0da1326e221b2288ad9\transformed\jetified-profileinstaller-1.3.0\res
+com.example.pestcontrolapp-jetified-play-services-basement-18.3.0-33 C:\Users\Administrator\.gradle\caches\transforms-3\eb6cffe1b6e879004b367abfcb1df0b7\transformed\jetified-play-services-basement-18.3.0\res
+com.example.pestcontrolapp-jetified-customview-poolingcontainer-1.0.0-34 C:\Users\Administrator\.gradle\caches\transforms-3\f51636728dfcbe7249e1a355404bbffd\transformed\jetified-customview-poolingcontainer-1.0.0\res
+com.example.pestcontrolapp-pngs-35 C:\Users\Administrator\Documents\Default Project\PestControlApp\app\build\generated\res\pngs\release
+com.example.pestcontrolapp-res-36 C:\Users\Administrator\Documents\Default Project\PestControlApp\app\build\generated\res\processReleaseGoogleServices
+com.example.pestcontrolapp-resValues-37 C:\Users\Administrator\Documents\Default Project\PestControlApp\app\build\generated\res\resValues\release
+com.example.pestcontrolapp-packageReleaseResources-38 C:\Users\Administrator\Documents\Default Project\PestControlApp\app\build\intermediates\incremental\release\packageReleaseResources\merged.dir
+com.example.pestcontrolapp-packageReleaseResources-39 C:\Users\Administrator\Documents\Default Project\PestControlApp\app\build\intermediates\incremental\release\packageReleaseResources\stripped.dir
+com.example.pestcontrolapp-merged_res-40 C:\Users\Administrator\Documents\Default Project\PestControlApp\app\build\intermediates\merged_res\release
+com.example.pestcontrolapp-main-41 C:\Users\Administrator\Documents\Default Project\PestControlApp\app\src\main\res
+com.example.pestcontrolapp-release-42 C:\Users\Administrator\Documents\Default Project\PestControlApp\app\src\release\res

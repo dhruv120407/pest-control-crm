@@ -36,7 +36,7 @@
             android:layout_height="wrap_content"
             android:text="Join your pest control service team"
             android:textSize="14sp"
-            android:textColor="?attr/colorTextHint"
+            android:textColor="@color/colorTextHint"
             android:layout_marginBottom="28dp"
             android:layout_gravity="center_horizontal"/>
 

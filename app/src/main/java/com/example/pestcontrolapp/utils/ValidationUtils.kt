@@ -28,7 +28,7 @@ object ValidationUtils {
     }
 
     fun isValidPhone(view: EditText, layout: TextInputLayout): Boolean {
-        val phone = view.text.toString().trim().removeSurroundingWhitespace().replace(" ", "")
+        val phone = view.text.toString().trim().replace(" ", "")
         if (phone.length < 10 || !phone.all { it.isDigit() || it == '+' || it == '-' }) {
             layout.error = "Enter a valid phone number"
             view.requestFocus()

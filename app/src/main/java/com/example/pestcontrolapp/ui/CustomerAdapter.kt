@@ -6,6 +6,7 @@ import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
+import com.example.pestcontrolapp.R
 import com.example.pestcontrolapp.databinding.ItemCustomerBinding
 import com.example.pestcontrolapp.model.Customer
 

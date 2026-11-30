@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:ns1="http://schemas.android.com/tools">
+    <string-array name="infestation_levels">
+        <item>Low</item>
+        <item>Medium</item>
+        <item>High</item>
+    </string-array>
+    <string-array name="pest_types">
+        <item>General Pest Control</item>
+        <item>Cockroach Control</item>
+        <item>Rodent Control</item>
+        <item>Termite Control</item>
+        <item>Bed Bug Control</item>
+        <item>Mosquito Control</item>
+        <item>Ant Control</item>
+        <item>Other</item>
+    </string-array>
+    <string-array name="statuses">
+        <item>Pending</item>
+        <item>Scheduled</item>
+        <item>Completed</item>
+        <item>Cancelled</item>
+    </string-array>
+    <color name="colorAccent">#FF9800</color>
+    <color name="colorBackground">#F5F5F5</color>
+    <color name="colorDivider">#E0E0E0</color>
+    <color name="colorError">#C62828</color>
+    <color name="colorOnPrimary">#FFFFFF</color>
+    <color name="colorOnSurface">#212121</color>
+    <color name="colorPrimary">#2E7D32</color>
+    <color name="colorPrimaryDark">#1B5E20</color>
+    <color name="colorSurface">#FFFFFF</color>
+    <color name="colorTextHint">#9E9E9E</color>
+    <color name="status_cancelled">#C62828</color>
+    <color name="status_completed">#2E7D32</color>
+    <color name="status_pending">#F57C00</color>
+    <color name="status_scheduled">#1565C0</color>
+    <integer name="card_corner_radius">12</integer>
+    <integer name="elevation_card">4</integer>
+    <string name="app_name">PestControl CRM</string>
+    <string name="btn_add_customer">Add Customer</string>
+    <string name="btn_cancel">Cancel</string>
+    <string name="btn_delete">Delete</string>
+    <string name="btn_edit">Edit</string>
+    <string name="btn_login">Sign In</string>
+    <string name="btn_save_customer">Save Customer</string>
+    <string name="btn_update">Update</string>
+    <string name="dialog_cancel">Cancel</string>
+    <string name="dialog_delete">Delete</string>
+    <string name="dialog_delete_message">Are you sure you want to delete %1$s? This cannot be undone.</string>
+    <string name="dialog_delete_title">Delete Customer</string>
+    <string name="empty_no_customers">No customers yet. Add your first customer!</string>
+    <string name="empty_no_match">No matching customers found.</string>
+    <string name="error_password_length">Password must be at least 6 characters</string>
+    <string name="error_passwords_match">Passwords do not match</string>
+    <string name="error_required">%1$s is required</string>
+    <string name="error_valid_email">Enter a valid email address</string>
+    <string name="error_valid_phone">Enter a valid phone number</string>
+    <string name="gcm_defaultSenderId" translatable="false">1027041771150</string>
+    <string name="google_api_key" translatable="false">AIzaSyDQjBXeC37kKI8oEbYawhXgvTx1T9p4lRM</string>
+    <string name="google_app_id" translatable="false">1:1027041771150:android:f61dbb90082f2af56513df</string>
+    <string name="google_crash_reporting_api_key" translatable="false">AIzaSyDQjBXeC37kKI8oEbYawhXgvTx1T9p4lRM</string>
+    <string name="google_storage_bucket" translatable="false">dbms-pest-control-main.firebasestorage.app</string>
+    <string name="hint_address">Address</string>
+    <string name="hint_city">City</string>
+    <string name="hint_email">Email</string>
+    <string name="hint_email_address">Email Address</string>
+    <string name="hint_full_name">Full Name</string>
+    <string name="hint_notes">Special Notes / Instructions</string>
+    <string name="hint_password">Password</string>
+    <string name="hint_phone">Phone Number</string>
+    <string name="hint_pincode">Pincode</string>
+    <string name="hint_preferred_date">Preferred Service Date</string>
+    <string name="hint_search">Search by name, phone, email, city\u2026</string>
+    <string name="lbl_created">Created</string>
+    <string name="lbl_infestation">Infestation Level</string>
+    <string name="lbl_pest_type">Pest Type</string>
+    <string name="lbl_status">Service Status</string>
+    <string name="lbl_updated">Last Updated</string>
+    <string name="menu_logout">Logout</string>
+    <string name="project_id" translatable="false">dbms-pest-control-main</string>
+    <string name="title_customer_details">Customer Details</string>
+    <string name="title_dashboard">Customers</string>
+    <string name="title_login">Welcome Back</string>
+    <string name="title_register_customer">Register Customer</string>
+    <string name="toast_customer_deleted">Customer deleted</string>
+    <string name="toast_customer_saved">Customer registered successfully</string>
+    <string name="toast_customer_updated">Customer updated</string>
+    <string name="toast_signup_success">Account created successfully</string>
+    <string name="tv_have_account">Already have an account?</string>
+    <string name="tv_no_account">Don\'t have an account?</string>
+    <string name="tv_sign_up">Create account</string>
+    <style name="Theme.PestControlApp" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        
+        <item name="colorPrimary">@color/colorPrimary</item>
+        <item name="colorPrimaryVariant">@color/colorPrimaryDark</item>
+        <item name="colorOnPrimary">@color/colorOnPrimary</item>
+        
+        <item name="colorSecondary">@color/colorAccent</item>
+        <item name="colorSecondaryVariant">@color/colorAccent</item>
+        <item name="colorOnSecondary">@color/colorOnPrimary</item>
+        
+        <item name="android:statusBarColor" ns1:targetApi="l">?attr/colorPrimaryVariant</item>
+        
+        <item name="colorSurface">@color/colorSurface</item>
+        <item name="colorOnSurface">@color/colorOnSurface</item>
+        <item name="colorError">@color/colorError</item>
+        <item name="materialAlertDialogTheme">@style/ThemeOverlay.PestControlApp.MaterialDialog</item>
+    </style>
+    <style name="ThemeOverlay.PestControlApp.MaterialDialog" parent="ThemeOverlay.MaterialComponents.MaterialAlertDialog">
+        <item name="colorPrimary">@color/colorPrimary</item>
+        <item name="colorSurface">@color/colorSurface</item>
+        <item name="colorOnSurface">@color/colorOnSurface</item>
+    </style>
+    <style name="Widget.PestControlApp.Button.Delete" parent="Widget.MaterialComponents.Button.UnelevatedButton">
+        <item name="backgroundTint">@color/colorError</item>
+        <item name="android:textColor">@color/colorOnPrimary</item>
+    </style>
+    <style name="Widget.PestControlApp.Button.Primary" parent="Widget.MaterialComponents.Button.UnelevatedButton">
+        <item name="backgroundTint">@color/colorPrimary</item>
+        <item name="rippleColor">#33FFFFFF</item>
+        <item name="android:textColor">@color/colorOnPrimary</item>
+    </style>
+    <style name="Widget.PestControlApp.TextInputLayout" parent="Widget.MaterialComponents.TextInputLayout.OutlinedBox">
+        <item name="boxStrokeColor">@color/colorPrimary</item>
+        <item name="boxStrokeWidth">2dp</item>
+        <item name="hintTextColor">@color/colorTextHint</item>
+        <item name="errorTextColor">@color/colorError</item>
+    </style>
+</resources>

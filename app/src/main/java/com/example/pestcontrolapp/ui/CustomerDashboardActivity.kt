@@ -9,6 +9,7 @@ import android.view.MenuItem
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.recyclerview.widget.LinearLayoutManager
+import com.example.pestcontrolapp.R
 import com.example.pestcontrolapp.databinding.ActivityCustomerDashboardBinding
 import com.example.pestcontrolapp.firebase.FirebaseHelper
 import com.example.pestcontrolapp.model.Customer

@@ -5,6 +5,7 @@ import android.view.View
 import android.widget.ArrayAdapter
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
+import com.example.pestcontrolapp.R
 import com.example.pestcontrolapp.databinding.ActivityRegisterCustomerBinding
 import com.example.pestcontrolapp.firebase.FirebaseHelper
 import com.example.pestcontrolapp.model.Customer

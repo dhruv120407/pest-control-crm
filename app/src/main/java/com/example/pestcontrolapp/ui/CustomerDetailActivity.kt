@@ -5,6 +5,7 @@ import android.view.View
 import android.widget.ArrayAdapter
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
+import com.example.pestcontrolapp.R
 import com.example.pestcontrolapp.databinding.ActivityCustomerDetailBinding
 import com.example.pestcontrolapp.firebase.FirebaseHelper
 import com.example.pestcontrolapp.model.Customer
@@ -154,8 +155,8 @@ class CustomerDetailActivity : AppCompatActivity() {
             override fun onSuccess(customer: Customer?) {
                 binding.progressUpdate.visibility = View.GONE
                 binding.btnUpdate.isEnabled = true
-                CustomerDetailActivity.this.customer = customer
-                populateUI(customer)
+                this@CustomerDetailActivity.customer = customer
+                customer?.let { populateUI(it) }
                 toggleEditMode(false)
                 Toast.makeText(this@CustomerDetailActivity, "Customer updated", Toast.LENGTH_SHORT).show()
             }

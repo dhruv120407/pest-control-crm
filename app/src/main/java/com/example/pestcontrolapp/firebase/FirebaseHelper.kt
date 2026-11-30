@@ -86,7 +86,7 @@ object FirebaseHelper {
     fun getCustomer(id: String, listener: CustomerOperationListener) {
         customersRef.document(id).get()
             .addOnSuccessListener { doc ->
-                if (doc.exists) {
+                if (doc.exists()) {
                     val customer = doc.toObject(Customer::class.java)?.copy(id = doc.id)
                     if (customer != null) {
                         listener.onSuccess(customer)
