@@ -1,0 +1,59 @@
+<resources>
+    <string name="app_name">PestControl CRM</string>
+
+    <!-- Login -->
+    <string name="title_login">Welcome Back</string>
+    <string name="hint_email">Email</string>
+    <string name="hint_password">Password</string>
+    <string name="btn_login">Sign In</string>
+    <string name="tv_no_account">Don\'t have an account?</string>
+    <string name="tv_sign_up">Create account</string>
+    <string name="tv_have_account">Already have an account?</string>
+
+    <!-- Customer registration -->
+    <string name="title_register_customer">Register Customer</string>
+    <string name="hint_full_name">Full Name</string>
+    <string name="hint_phone">Phone Number</string>
+    <string name="hint_email_address">Email Address</string>
+    <string name="hint_address">Address</string>
+    <string name="hint_city">City</string>
+    <string name="hint_pincode">Pincode</string>
+    <string name="hint_preferred_date">Preferred Service Date</string>
+    <string name="hint_notes">Special Notes / Instructions</string>
+    <string name="lbl_pest_type">Pest Type</string>
+    <string name="lbl_infestation">Infestation Level</string>
+    <string name="lbl_status">Service Status</string>
+    <string name="btn_save_customer">Save Customer</string>
+
+    <!-- Dashboard -->
+    <string name="title_dashboard">Customers</string>
+    <string name="hint_search">Search by name, phone, email, city\u2026</string>
+    <string name="btn_add_customer">Add Customer</string>
+    <string name="empty_no_customers">No customers yet. Add your first customer!</string>
+    <string name="empty_no_match">No matching customers found.</string>
+    <string name="menu_logout">Logout</string>
+
+    <!-- Detail -->
+    <string name="title_customer_details">Customer Details</string>
+    <string name="lbl_created">Created</string>
+    <string name="lbl_updated">Last Updated</string>
+    <string name="btn_edit">Edit</string>
+    <string name="btn_update">Update</string>
+    <string name="btn_cancel">Cancel</string>
+    <string name="btn_delete">Delete</string>
+    <string name="toast_customer_saved">Customer registered successfully</string>
+    <string name="toast_customer_updated">Customer updated</string>
+    <string name="toast_customer_deleted">Customer deleted</string>
+
+    <string name="error_required">%1$s is required</string>
+    <string name="error_valid_email">Enter a valid email address</string>
+    <string name="error_valid_phone">Enter a valid phone number</string>
+    <string name="error_password_length">Password must be at least 6 characters</string>
+    <string name="error_passwords_match">Passwords do not match</string>
+    <string name="toast_signup_success">Account created successfully</string>
+
+    <string name="dialog_delete_title">Delete Customer</string>
+    <string name="dialog_delete_message">Are you sure you want to delete %1$s? This cannot be undone.</string>
+    <string name="dialog_delete">Delete</string>
+    <string name="dialog_cancel">Cancel</string>
+</resources>

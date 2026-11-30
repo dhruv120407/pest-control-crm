@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="colorPrimary">#2E7D32</color>
+    <color name="colorPrimaryDark">#1B5E20</color>
+    <color name="colorAccent">#FF9800</color>
+    <color name="colorSurface">#FFFFFF</color>
+    <color name="colorBackground">#F5F5F5</color>
+    <color name="colorOnPrimary">#FFFFFF</color>
+    <color name="colorOnSurface">#212121</color>
+    <color name="colorError">#C62828</color>
+    <color name="colorTextHint">#9E9E9E</color>
+    <color name="colorDivider">#E0E0E0</color>
+
+    <!-- Status chip colors -->
+    <color name="status_pending">#F57C00</color>
+    <color name="status_scheduled">#1565C0</color>
+    <color name="status_completed">#2E7D32</color>
+    <color name="status_cancelled">#C62828</color>
+</resources>

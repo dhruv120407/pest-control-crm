@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "1027041771150",
+    "project_id": "dbms-pest-control-main",
+    "storage_bucket": "dbms-pest-control-main.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1027041771150:android:f61dbb90082f2af56513df",
+        "android_client_info": {
+          "package_name": "com.example.pestcontrolapp"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDQjBXeC37kKI8oEbYawhXgvTx1T9p4lRM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="pest_types">
+        <item>General Pest Control</item>
+        <item>Cockroach Control</item>
+        <item>Rodent Control</item>
+        <item>Termite Control</item>
+        <item>Bed Bug Control</item>
+        <item>Mosquito Control</item>
+        <item>Ant Control</item>
+        <item>Other</item>
+    </string-array>
+
+    <string-array name="infestation_levels">
+        <item>Low</item>
+        <item>Medium</item>
+        <item>High</item>
+    </string-array>
+
+    <string-array name="statuses">
+        <item>Pending</item>
+        <item>Scheduled</item>
+        <item>Completed</item>
+        <item>Cancelled</item>
+    </string-array>
+</resources>
