@@ -3,6 +3,7 @@ package com.example.pestcontrolapp.firebase
 import android.util.Log
 import com.example.pestcontrolapp.model.Customer
 import com.google.firebase.auth.FirebaseAuth
+import com.google.firebase.auth.UserProfileChangeRequest
 import com.google.firebase.firestore.FirebaseFirestore
 import com.google.firebase.firestore.FirebaseFirestoreSettings
 import com.google.firebase.firestore.Query
@@ -26,11 +27,18 @@ object FirebaseHelper {
 
     // -------------------- Authentication --------------------
 
-    fun signUp(email: String, password: String, listener: AuthListener) {
+    fun signUp(email: String, password: String, listener: AuthListener, fullName: String? = null) {
         auth.createUserWithEmailAndPassword(email, password)
             .addOnCompleteListener { task ->
                 if (task.isSuccessful) {
-                    val uid = auth.currentUser?.uid ?: ""
+                    val user = auth.currentUser
+                    val uid = user?.uid ?: ""
+                    if (user != null && !fullName.isNullOrBlank()) {
+                        val profileUpdate = UserProfileChangeRequest.Builder()
+                            .setDisplayName(fullName.trim())
+                            .build()
+                        user.updateProfile(profileUpdate)
+                    }
                     Log.d(TAG, "Sign up success: $uid")
                     listener.onSuccess(uid)
                 } else {
@@ -67,16 +75,11 @@ object FirebaseHelper {
     // -------------------- Customer CRUD (Firestore) --------------------
 
     fun addCustomer(customer: Customer, listener: CustomerOperationListener) {
-        customersRef.add(customer)
-            .addOnSuccessListener { docRef ->
-                val updated = customer.copy(id = docRef.id, updatedAt = System.currentTimeMillis())
-                customersRef.document(docRef.id).set(updated)
-                    .addOnSuccessListener { listener.onSuccess(updated) }
-                    .addOnFailureListener { e ->
-                        Log.w(TAG, "Failed to set customer id", e)
-                        listener.onError(e.message ?: "Failed to save customer")
-                    }
-            }
+        val docRef = customersRef.document()
+        val now = System.currentTimeMillis()
+        val toSave = customer.copy(id = docRef.id, createdAt = now, updatedAt = now)
+        docRef.set(toSave)
+            .addOnSuccessListener { listener.onSuccess(toSave) }
             .addOnFailureListener { e ->
                 Log.w(TAG, "Add customer failed", e)
                 listener.onError(e.message ?: "Failed to add customer")
@@ -84,6 +87,10 @@ object FirebaseHelper {
     }
 
     fun getCustomer(id: String, listener: CustomerOperationListener) {
+        if (id.isBlank()) {
+            listener.onError("Invalid customer ID")
+            return
+        }
         customersRef.document(id).get()
             .addOnSuccessListener { doc ->
                 if (doc.exists()) {
@@ -123,8 +130,13 @@ object FirebaseHelper {
     }
 
     fun updateCustomer(customer: Customer, listener: CustomerOperationListener) {
+        val id = customer.id
+        if (id.isNullOrBlank()) {
+            listener.onError("Invalid customer ID")
+            return
+        }
         val toSave = customer.copy(updatedAt = System.currentTimeMillis())
-        customersRef.document(customer.id!!).set(toSave)
+        customersRef.document(id).set(toSave)
             .addOnSuccessListener { listener.onSuccess(toSave) }
             .addOnFailureListener { e ->
                 Log.w(TAG, "Update customer failed", e)
@@ -133,6 +145,10 @@ object FirebaseHelper {
     }
 
     fun deleteCustomer(id: String, listener: CustomerOperationListener) {
+        if (id.isBlank()) {
+            listener.onError("Invalid customer ID")
+            return
+        }
         customersRef.document(id).delete()
             .addOnSuccessListener { listener.onSuccess(null) }
             .addOnFailureListener { e ->

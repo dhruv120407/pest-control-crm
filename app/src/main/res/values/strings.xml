@@ -31,7 +31,12 @@
     <string name="btn_add_customer">Add Customer</string>
     <string name="empty_no_customers">No customers yet. Add your first customer!</string>
     <string name="empty_no_match">No matching customers found.</string>
+    <string name="btn_retry">Retry</string>
+    <string name="menu_refresh">Refresh</string>
     <string name="menu_logout">Logout</string>
+
+    <!-- Splash -->
+    <string name="splash_tagline">Customer &amp; Service Management</string>
 
     <!-- Detail -->
     <string name="title_customer_details">Customer Details</string>

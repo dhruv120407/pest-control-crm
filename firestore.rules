@@ -1,0 +1,208 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ===============================================================
+    // Assumed Data Model
+    // ===============================================================
+    //
+    // This security rules file assumes the following data structure:
+    //
+    // Collection: customers
+    // Document ID: Auto-generated Firestore document ID ({customerId})
+    // Access Model: Shared CRM collection; all authenticated staff
+    //   (Firebase Auth email/password) can read, create, update, and
+    //   delete customer records. Unauthenticated access is denied.
+    // Fields:
+    //   - id: string or null (required key; null on initial add() or
+    //       must equal customerId; cannot be changed to a different ID)
+    //   - fullName: string (required, non-empty after trim, 1..120 chars)
+    //   - phone: string (required, non-empty after trim, 1..30 chars)
+    //   - email: string (required key, 0..254 chars; valid email format when non-empty)
+    //   - address: string (required key, 0..300 chars)
+    //   - city: string (required key, 0..100 chars)
+    //   - pincode: string (required key, 0..20 chars)
+    //   - pestType: string (required, enum: 'General Pest Control',
+    //       'Cockroach Control', 'Rodent Control', 'Termite Control',
+    //       'Bed Bug Control', 'Mosquito Control', 'Ant Control', 'Other')
+    //   - infestationLevel: string (required, enum: 'Low', 'Medium', 'High')
+    //   - preferredDate: string (required key, 0..50 chars)
+    //   - notes: string (required key, 0..2000 chars)
+    //   - status: string (required, enum: 'Pending', 'Scheduled',
+    //       'Completed', 'Cancelled')
+    //   - createdAt: int (required, > 0 epoch millis, immutable on update)
+    //   - updatedAt: int (required, > 0 epoch millis)
+    //
+    // ===============================================================
+
+    // ===============================================================
+    // Helper Functions
+    // ===============================================================
+
+    // Check if the user is authenticated
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    // Check if user owns the resource (for user-owned documents)
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    // Verify UID hasn't been tampered with on create
+    function uidUnchanged() {
+      return !('uid' in request.resource.data) ||
+        request.resource.data.uid == request.auth.uid;
+    }
+
+    // Ensure uid field is not modified on update
+    function uidNotModified() {
+      return !('uid' in request.resource.data) ||
+        request.resource.data.uid == resource.data.uid;
+    }
+
+    // Validate required fields exist
+    function hasRequiredFields(fields) {
+      return request.resource.data.keys().hasAll(fields);
+    }
+
+    // Validate that the document contains only the allowed fields
+    function hasOnlyAllowedFields(fields) {
+      return request.resource.data.keys().hasOnly(fields);
+    }
+
+    // Validate that specified immutable fields have not changed on update
+    function areImmutableFieldsUnchanged(fields) {
+      return !request.resource.data.diff(resource.data).affectedKeys().hasAny(fields);
+    }
+
+    // Validate string length (raw length)
+    function validStringLength(value, minLen, maxLen) {
+      return value is string &&
+        value.size() >= minLen &&
+        value.size() <= maxLen;
+    }
+
+    // Validate required non-blank string with max length
+    function validNonBlankString(value, maxLen) {
+      return value is string &&
+        value.trim().size() > 0 &&
+        value.size() <= maxLen;
+    }
+
+    // Validate email format
+    function isValidEmail(email) {
+      return email is string &&
+        email.matches("^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$");
+    }
+
+    // ===============================================================
+    // Domain Validators (Used in BOTH create and update)
+    // ===============================================================
+
+    function isValidPestType(pestType) {
+      return pestType is string && pestType in [
+        'General Pest Control',
+        'Cockroach Control',
+        'Rodent Control',
+        'Termite Control',
+        'Bed Bug Control',
+        'Mosquito Control',
+        'Ant Control',
+        'Other'
+      ];
+    }
+
+    function isValidInfestationLevel(level) {
+      return level is string && level in ['Low', 'Medium', 'High'];
+    }
+
+    function isValidStatus(status) {
+      return status is string && status in [
+        'Pending',
+        'Scheduled',
+        'Completed',
+        'Cancelled'
+      ];
+    }
+
+    function isValidCustomerId(data, customerId) {
+      return data.id == null || (data.id is string && data.id == customerId);
+    }
+
+    function isValidCustomerIdTransition(customerId) {
+      return request.resource.data.id == customerId ||
+        (resource.data.id == null && request.resource.data.id == null);
+    }
+
+    function isValidCustomer(data, customerId) {
+      let allowedFields = [
+        'id',
+        'fullName',
+        'phone',
+        'email',
+        'address',
+        'city',
+        'pincode',
+        'pestType',
+        'infestationLevel',
+        'preferredDate',
+        'notes',
+        'status',
+        'createdAt',
+        'updatedAt'
+      ];
+
+      return hasOnlyAllowedFields(allowedFields) &&
+        hasRequiredFields(allowedFields) &&
+        isValidCustomerId(data, customerId) &&
+        validNonBlankString(data.fullName, 120) &&
+        validNonBlankString(data.phone, 30) &&
+        validStringLength(data.email, 0, 254) &&
+        (data.email.size() == 0 || isValidEmail(data.email)) &&
+        validStringLength(data.address, 0, 300) &&
+        validStringLength(data.city, 0, 100) &&
+        validStringLength(data.pincode, 0, 20) &&
+        isValidPestType(data.pestType) &&
+        isValidInfestationLevel(data.infestationLevel) &&
+        validStringLength(data.preferredDate, 0, 50) &&
+        validStringLength(data.notes, 0, 2000) &&
+        isValidStatus(data.status) &&
+        data.createdAt is int && data.createdAt > 0 &&
+        data.updatedAt is int && data.updatedAt > 0;
+    }
+
+    // ===============================================================
+    // Collection Rules
+    // ===============================================================
+
+    match /customers/{customerId} {
+      // Authenticated staff can read individual customer docs and query the collection
+      // (e.g. orderBy("createdAt", DESC))
+      allow read: if isAuthenticated();
+
+      // Authenticated staff can create valid customer documents
+      allow create: if isAuthenticated() &&
+        isValidCustomer(request.resource.data, customerId);
+
+      // Authenticated staff can update customer documents while preserving schema,
+      // createdAt immutability, and valid customerId transitions
+      allow update: if isAuthenticated() &&
+        isValidCustomer(request.resource.data, customerId) &&
+        isValidCustomerIdTransition(customerId) &&
+        areImmutableFieldsUnchanged(['createdAt']);
+
+      // Authenticated staff can delete customer documents
+      allow delete: if isAuthenticated();
+    }
+
+    // ===============================================================
+    // Default Deny
+    // ===============================================================
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

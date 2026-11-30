@@ -28,9 +28,22 @@ object ValidationUtils {
     }
 
     fun isValidPhone(view: EditText, layout: TextInputLayout): Boolean {
-        val phone = view.text.toString().trim().replace(" ", "")
-        if (phone.length < 10 || !phone.all { it.isDigit() || it == '+' || it == '-' }) {
-            layout.error = "Enter a valid phone number"
+        val phone = view.text.toString().trim()
+        val digits = phone.filter { it.isDigit() }
+        val allowedChars = phone.all { it.isDigit() || it == '+' || it == '-' || it == ' ' || it == '(' || it == ')' }
+        if (!allowedChars || digits.length < 10 || digits.length > 15) {
+            layout.error = "Enter a valid phone number (10-15 digits)"
+            view.requestFocus()
+            return false
+        }
+        layout.error = null
+        return true
+    }
+
+    fun isValidPincode(view: EditText, layout: TextInputLayout): Boolean {
+        val pincode = view.text.toString().trim()
+        if (pincode.length !in 4..10 || !pincode.all { it.isDigit() }) {
+            layout.error = "Enter a valid pincode (4-10 digits)"
             view.requestFocus()
             return false
         }

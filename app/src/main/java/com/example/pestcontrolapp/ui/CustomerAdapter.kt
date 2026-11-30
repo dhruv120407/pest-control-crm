@@ -9,6 +9,7 @@ import androidx.recyclerview.widget.RecyclerView
 import com.example.pestcontrolapp.R
 import com.example.pestcontrolapp.databinding.ItemCustomerBinding
 import com.example.pestcontrolapp.model.Customer
+import com.example.pestcontrolapp.utils.FormatUtils
 
 class CustomerAdapter(
     private val onCustomerClick: (Customer) -> Unit,
@@ -27,10 +28,10 @@ class CustomerAdapter(
     class ViewHolder(private val binding: ItemCustomerBinding) : RecyclerView.ViewHolder(binding.root) {
         fun bind(customer: Customer, onClick: (Customer) -> Unit, onDelete: (Customer) -> Unit) {
             binding.tvName.text = customer.fullName
-            binding.tvPhone.text = customer.phone
+            binding.tvPhone.text = FormatUtils.formatPhone(customer.phone)
             binding.tvPestType.text = customer.pestType
-            binding.tvStatus.text = customer.status
-            binding.tvDate.text = customer.preferredDate
+            binding.statusChip.text = customer.status
+            binding.tvDate.text = FormatUtils.formatServiceDate(customer.preferredDate)
 
             val statusColor = when (customer.status.lowercase()) {
                 Customer.STATUS_COMPLETED.lowercase() -> R.color.status_completed

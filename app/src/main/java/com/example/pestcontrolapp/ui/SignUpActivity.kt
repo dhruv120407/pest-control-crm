@@ -46,8 +46,7 @@ class SignUpActivity : AppCompatActivity() {
             override fun onSuccess(uid: String) {
                 binding.progressSignUp.visibility = View.GONE
                 binding.btnSignUp.isEnabled = true
-                Toast.makeText(this@SignUpActivity, "Account created successfully", Toast.LENGTH_SHORT).show()
-                // Optionally store staff profile here.
+                Toast.makeText(this@SignUpActivity, getString(com.example.pestcontrolapp.R.string.toast_signup_success), Toast.LENGTH_SHORT).show()
                 navigateToDashboard()
             }
 
@@ -56,7 +55,7 @@ class SignUpActivity : AppCompatActivity() {
                 binding.btnSignUp.isEnabled = true
                 Toast.makeText(this@SignUpActivity, "Sign up failed: $message", Toast.LENGTH_LONG).show()
             }
-        })
+        }, fullName = name)
     }
 
     private fun navigateToDashboard() {

@@ -61,12 +61,16 @@ class RegisterCustomerActivity : AppCompatActivity() {
     private fun setupDatePicker() {
         binding.etPreferredDate.setOnClickListener {
             val calendar = java.util.Calendar.getInstance()
-            android.app.DatePickerDialog(this, { _, year, month, dayOfMonth ->
-                val selected = java.util.Calendar.getInstance()
-                selected.set(year, month, dayOfMonth)
-                val sdf = SimpleDateFormat("dd MMM yyyy", Locale.getDefault())
-                binding.etPreferredDate.setText(sdf.format(selected.time))
-            }, calendar.get(java.util.Calendar.YEAR),
+            android.app.DatePickerDialog(
+                this,
+                R.style.ThemeOverlay_PestControlApp_DatePicker,
+                { _, year, month, dayOfMonth ->
+                    val selected = java.util.Calendar.getInstance()
+                    selected.set(year, month, dayOfMonth)
+                    val sdf = SimpleDateFormat("dd MMM yyyy", Locale.getDefault())
+                    binding.etPreferredDate.setText(sdf.format(selected.time))
+                },
+                calendar.get(java.util.Calendar.YEAR),
                 calendar.get(java.util.Calendar.MONTH),
                 calendar.get(java.util.Calendar.DAY_OF_MONTH)
             ).show()
@@ -83,6 +87,7 @@ class RegisterCustomerActivity : AppCompatActivity() {
         if (!ValidationUtils.isNotEmpty(binding.etAddress, binding.etAddressLayout, "Address")) return
         if (!ValidationUtils.isNotEmpty(binding.etCity, binding.etCityLayout, "City")) return
         if (!ValidationUtils.isNotEmpty(binding.etPincode, binding.etPincodeLayout, "Pincode")) return
+        if (!ValidationUtils.isValidPincode(binding.etPincode, binding.etPincodeLayout)) return
 
         val customer = Customer(
             fullName = binding.etName.text.toString().trim(),
@@ -98,7 +103,7 @@ class RegisterCustomerActivity : AppCompatActivity() {
             status = binding.spStatus.selectedItem.toString()
         )
 
-        if (!customer.isValid()) {
+        if (!customer.hasRequiredFields()) {
             Toast.makeText(this, "Please fill in all required fields", Toast.LENGTH_SHORT).show()
             return
         }

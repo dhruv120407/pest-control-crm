@@ -6,7 +6,9 @@ import android.text.Editable
 import android.text.TextWatcher
 import android.view.Menu
 import android.view.MenuItem
+import android.view.View
 import android.widget.Toast
+import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.example.pestcontrolapp.R
@@ -22,6 +24,11 @@ class CustomerDashboardActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        if (!FirebaseHelper.isLoggedIn()) {
+            navigateToLogin()
+            return
+        }
+
         binding = ActivityCustomerDashboardBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
@@ -46,6 +53,10 @@ class CustomerDashboardActivity : AppCompatActivity() {
             startActivity(Intent(this, RegisterCustomerActivity::class.java))
         }
 
+        binding.btnRetry.setOnClickListener {
+            loadCustomers()
+        }
+
         binding.etSearch.addTextChangedListener(object : TextWatcher {
             override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
             override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {
@@ -53,30 +64,35 @@ class CustomerDashboardActivity : AppCompatActivity() {
             }
             override fun afterTextChanged(s: Editable?) {}
         })
-
-        loadCustomers()
     }
 
     override fun onResume() {
         super.onResume()
-        loadCustomers()
+        if (FirebaseHelper.isLoggedIn()) {
+            loadCustomers()
+        }
     }
 
     private fun loadCustomers() {
-        binding.progressList.visibility = android.view.View.VISIBLE
-        binding.tvEmpty.visibility = android.view.View.GONE
+        binding.progressList.visibility = View.VISIBLE
+        binding.emptyStateContainer.visibility = View.GONE
+        binding.btnRetry.visibility = View.GONE
 
         FirebaseHelper.getAllCustomers(object : FirebaseHelper.CustomerListListener {
             override fun onSuccess(list: List<Customer>) {
-                binding.progressList.visibility = android.view.View.GONE
+                binding.progressList.visibility = View.GONE
                 allCustomers = list
+                supportActionBar?.subtitle = if (list.size == 1) "1 customer" else "${list.size} customers"
                 filterCustomers(binding.etSearch.text.toString().trim())
             }
 
             override fun onError(message: String) {
-                binding.progressList.visibility = android.view.View.GONE
-                binding.tvEmpty.visibility = android.view.View.VISIBLE
-                binding.tvEmpty.text = "Unable to load customers: $message"
+                binding.progressList.visibility = View.GONE
+                if (allCustomers.isEmpty()) {
+                    binding.emptyStateContainer.visibility = View.VISIBLE
+                    binding.btnRetry.visibility = View.VISIBLE
+                    binding.tvEmpty.text = "Unable to load customers: $message"
+                }
                 Toast.makeText(this@CustomerDashboardActivity, message, Toast.LENGTH_LONG).show()
             }
         })
@@ -92,35 +108,66 @@ class CustomerDashboardActivity : AppCompatActivity() {
                     c.phone.contains(q) ||
                     c.email.lowercase().contains(q) ||
                     c.city.lowercase().contains(q) ||
-                    c.pestType.lowercase().contains(q)
+                    c.pestType.lowercase().contains(q) ||
+                    c.status.lowercase().contains(q)
             }
         }
         adapter.submitList(filtered)
 
-        binding.tvEmpty.visibility = if (filtered.isEmpty()) android.view.View.VISIBLE else android.view.View.GONE
-        binding.tvEmpty.text = if (query.isBlank()) "No customers yet. Add your first customer!" else "No matching customers found."
+        binding.btnRetry.visibility = View.GONE
+        if (filtered.isEmpty()) {
+            binding.emptyStateContainer.visibility = View.VISIBLE
+            binding.tvEmpty.text = if (query.isBlank()) {
+                getString(R.string.empty_no_customers)
+            } else {
+                getString(R.string.empty_no_match)
+            }
+        } else {
+            binding.emptyStateContainer.visibility = View.GONE
+        }
     }
 
     private fun showDeleteConfirm(customer: Customer) {
-        androidx.appcompat.app.AlertDialog.Builder(this)
-            .setTitle("Delete Customer")
-            .setMessage("Are you sure you want to delete ${customer.fullName}? This cannot be undone.")
-            .setPositiveButton("Delete") { _, _ ->
-                binding.progressList.visibility = android.view.View.VISIBLE
-                FirebaseHelper.deleteCustomer(customer.id!!, object : FirebaseHelper.CustomerOperationListener {
+        val id = customer.id
+        if (id.isNullOrBlank()) {
+            Toast.makeText(this, "Invalid customer ID", Toast.LENGTH_SHORT).show()
+            return
+        }
+        AlertDialog.Builder(this)
+            .setTitle(getString(R.string.dialog_delete_title))
+            .setMessage(getString(R.string.dialog_delete_message, customer.fullName))
+            .setPositiveButton(getString(R.string.dialog_delete)) { _, _ ->
+                binding.progressList.visibility = View.VISIBLE
+                FirebaseHelper.deleteCustomer(id, object : FirebaseHelper.CustomerOperationListener {
                     override fun onSuccess(customer: Customer?) {
-                        binding.progressList.visibility = android.view.View.GONE
+                        binding.progressList.visibility = View.GONE
                         loadCustomers()
-                        Toast.makeText(this@CustomerDashboardActivity, "Customer deleted", Toast.LENGTH_SHORT).show()
+                        Toast.makeText(
+                            this@CustomerDashboardActivity,
+                            getString(R.string.toast_customer_deleted),
+                            Toast.LENGTH_SHORT
+                        ).show()
                     }
+
                     override fun onError(message: String) {
-                        binding.progressList.visibility = android.view.View.GONE
-                        Toast.makeText(this@CustomerDashboardActivity, "Delete failed: $message", Toast.LENGTH_LONG).show()
+                        binding.progressList.visibility = View.GONE
+                        Toast.makeText(
+                            this@CustomerDashboardActivity,
+                            "Delete failed: $message",
+                            Toast.LENGTH_LONG
+                        ).show()
                     }
                 })
             }
-            .setNegativeButton("Cancel", null)
+            .setNegativeButton(getString(R.string.dialog_cancel), null)
             .show()
+    }
+
+    private fun navigateToLogin() {
+        val intent = Intent(this, MainActivity::class.java)
+        intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
+        startActivity(intent)
+        finish()
     }
 
     override fun onCreateOptionsMenu(menu: Menu): Boolean {
@@ -130,12 +177,13 @@ class CustomerDashboardActivity : AppCompatActivity() {
 
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
         return when (item.itemId) {
+            R.id.action_refresh -> {
+                loadCustomers()
+                true
+            }
             R.id.action_logout -> {
                 FirebaseHelper.signOut()
-                val intent = Intent(this, MainActivity::class.java)
-                intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
-                startActivity(intent)
-                finish()
+                navigateToLogin()
                 true
             }
             else -> super.onOptionsItemSelected(item)

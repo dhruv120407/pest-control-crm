@@ -4,6 +4,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="@color/colorBackground"
     android:fillViewport="true"
     tools:context=".ui.CustomerDetailActivity">
 
@@ -40,7 +41,8 @@
             android:textSize="16sp"
             android:textColor="?attr/colorOnSurface"
             app:layout_constraintTop_toBottomOf="@id/tvName"
-            android:layout_marginTop="8dp"
+            android:layout_marginTop="10dp"
+            android:drawablePadding="8dp"
             android:drawableStart="@drawable/ic_phone"
             android:drawableTint="?attr/colorPrimary"/>
 
@@ -52,6 +54,7 @@
             android:textColor="?attr/colorOnSurface"
             app:layout_constraintTop_toBottomOf="@id/tvPhone"
             android:layout_marginTop="8dp"
+            android:drawablePadding="8dp"
             android:drawableStart="@drawable/ic_email"
             android:drawableTint="?attr/colorPrimary"/>
 
@@ -63,6 +66,7 @@
             android:textColor="?attr/colorOnSurface"
             app:layout_constraintTop_toBottomOf="@id/tvEmail"
             android:layout_marginTop="8dp"
+            android:drawablePadding="8dp"
             android:drawableStart="@drawable/ic_location"
             android:drawableTint="?attr/colorPrimary"/>
 
@@ -74,6 +78,7 @@
             android:textColor="?attr/colorOnSurface"
             app:layout_constraintTop_toBottomOf="@id/tvAddress"
             android:layout_marginTop="8dp"
+            android:drawablePadding="8dp"
             android:drawableStart="@drawable/ic_bug"
             android:drawableTint="?attr/colorPrimary"/>
 
@@ -239,15 +244,110 @@
                 android:inputType="number"/>
         </com.google.android.material.textfield.TextInputLayout>
 
+        <TextView
+            android:id="@+id/lblEditPestType"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:layout_marginStart="4dp"
+            android:text="@string/lbl_pest_type"
+            android:textColor="@color/colorTextHint"
+            android:textSize="12sp"
+            android:textStyle="bold"
+            android:visibility="gone"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/etEditCityLayout"/>
+
+        <Spinner
+            android:id="@+id/spEditPestType"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:minHeight="48dp"
+            android:popupBackground="@color/colorSurface"
+            android:visibility="gone"
+            app:layout_constraintTop_toBottomOf="@id/lblEditPestType"/>
+
+        <TextView
+            android:id="@+id/lblEditInfestation"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:layout_marginStart="4dp"
+            android:text="@string/lbl_infestation"
+            android:textColor="@color/colorTextHint"
+            android:textSize="12sp"
+            android:textStyle="bold"
+            android:visibility="gone"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/spEditPestType"/>
+
+        <Spinner
+            android:id="@+id/spEditInfestation"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:minHeight="48dp"
+            android:popupBackground="@color/colorSurface"
+            android:visibility="gone"
+            app:layout_constraintEnd_toStartOf="@id/spStatus"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/lblEditInfestation"/>
+
+        <TextView
+            android:id="@+id/lblEditStatus"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:layout_marginStart="4dp"
+            android:text="@string/lbl_status"
+            android:textColor="@color/colorTextHint"
+            android:textSize="12sp"
+            android:textStyle="bold"
+            android:visibility="gone"
+            app:layout_constraintStart_toStartOf="@id/spStatus"
+            app:layout_constraintTop_toBottomOf="@id/spEditPestType"/>
+
+        <Spinner
+            android:id="@+id/spStatus"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="12dp"
+            android:layout_marginTop="4dp"
+            android:minHeight="48dp"
+            android:popupBackground="@color/colorSurface"
+            android:visibility="gone"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@id/spEditInfestation"
+            app:layout_constraintTop_toBottomOf="@id/lblEditStatus"/>
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/etEditPreferredDateLayout"
+            style="@style/Widget.PestControlApp.TextInputLayout"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:hint="@string/hint_preferred_date"
+            android:visibility="gone"
+            app:layout_constraintTop_toBottomOf="@id/spEditInfestation">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/etEditPreferredDate"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:focusable="false"
+                android:inputType="datetime"/>
+        </com.google.android.material.textfield.TextInputLayout>
+
         <com.google.android.material.textfield.TextInputLayout
             android:id="@+id/etEditNotesLayout"
             style="@style/Widget.PestControlApp.TextInputLayout"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
+            android:layout_marginTop="14dp"
             android:hint="@string/hint_notes"
             android:visibility="gone"
-            app:layout_constraintTop_toBottomOf="@id/etEditCityLayout">
+            app:layout_constraintTop_toBottomOf="@id/etEditPreferredDateLayout">
 
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/etEditNotes"
@@ -257,14 +357,6 @@
                 android:gravity="top|start"/>
         </com.google.android.material.textfield.TextInputLayout>
 
-        <Spinner
-            android:id="@+id/spStatus"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
-            android:visibility="gone"
-            app:layout_constraintTop_toBottomOf="@id/etEditNotesLayout"/>
-
         <ProgressBar
             android:id="@+id/progressUpdate"
             android:layout_width="wrap_content"
@@ -272,7 +364,7 @@
             android:layout_gravity="center_horizontal"
             android:layout_marginTop="16dp"
             android:visibility="gone"
-            app:layout_constraintTop_toBottomOf="@id/spStatus"
+            app:layout_constraintTop_toBottomOf="@id/etEditNotesLayout"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintEnd_toEndOf="parent"/>
 
@@ -300,7 +392,7 @@
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:layout_marginStart="12dp"
+                android:visibility="gone"
                 style="@style/Widget.PestControlApp.Button.Primary"
                 android:text="@string/btn_cancel"/>
 
@@ -310,6 +402,7 @@
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:layout_marginStart="12dp"
+                android:visibility="gone"
                 style="@style/Widget.PestControlApp.Button.Primary"
                 android:text="@string/btn_update"/>
 

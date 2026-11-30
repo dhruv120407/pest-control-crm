@@ -4,6 +4,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="@color/colorBackground"
     android:fillViewport="true"
     tools:context=".ui.RegisterCustomerActivity">
 
@@ -147,6 +148,8 @@
             android:id="@+id/spPestType"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:minHeight="48dp"
+            android:popupBackground="@color/colorSurface"
             android:prompt="@string/lbl_pest_type"
             app:layout_constraintTop_toBottomOf="@id/lblPestType"
             app:layout_constraintStart_toStartOf="parent"
@@ -171,6 +174,8 @@
             android:id="@+id/spInfestation"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
+            android:minHeight="48dp"
+            android:popupBackground="@color/colorSurface"
             android:prompt="@string/lbl_infestation"
             app:layout_constraintTop_toBottomOf="@id/lblInfestation"
             app:layout_constraintStart_toStartOf="parent"
@@ -187,14 +192,16 @@
             android:textColor="@color/colorTextHint"
             android:textStyle="bold"
             app:layout_constraintTop_toBottomOf="@id/spPestType"
-            app:layout_constraintStart_toStartOf="@id/spInfestation"
+            app:layout_constraintStart_toStartOf="@id/spStatus"
             android:layout_marginTop="14dp"
-            android:layout_marginStart="12dp"/>
+            android:layout_marginStart="4dp"/>
 
         <Spinner
             android:id="@+id/spStatus"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
+            android:minHeight="48dp"
+            android:popupBackground="@color/colorSurface"
             android:prompt="@string/lbl_status"
             app:layout_constraintTop_toBottomOf="@id/lblStatus"
             app:layout_constraintStart_toEndOf="@id/spInfestation"

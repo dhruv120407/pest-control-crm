@@ -1,5 +1,6 @@
 package com.example.pestcontrolapp.model
 
+import com.google.firebase.firestore.Exclude
 import java.io.Serializable
 
 /**
@@ -42,7 +43,8 @@ data class Customer(
         val INFESTATION_LEVELS = listOf("Low", "Medium", "High")
     }
 
-    fun isValid(): Boolean {
+    @Exclude
+    fun hasRequiredFields(): Boolean {
         return fullName.isNotBlank() &&
             phone.isNotBlank() &&
             pestType.isNotBlank()
