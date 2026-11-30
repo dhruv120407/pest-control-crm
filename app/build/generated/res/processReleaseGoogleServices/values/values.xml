@@ -1,9 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<resources>
-    <string name="gcm_defaultSenderId" translatable="false">1027041771150</string>
-    <string name="google_api_key" translatable="false">AIzaSyDQjBXeC37kKI8oEbYawhXgvTx1T9p4lRM</string>
-    <string name="google_app_id" translatable="false">1:1027041771150:android:f61dbb90082f2af56513df</string>
-    <string name="google_crash_reporting_api_key" translatable="false">AIzaSyDQjBXeC37kKI8oEbYawhXgvTx1T9p4lRM</string>
-    <string name="google_storage_bucket" translatable="false">dbms-pest-control-main.firebasestorage.app</string>
-    <string name="project_id" translatable="false">dbms-pest-control-main</string>
-</resources>
