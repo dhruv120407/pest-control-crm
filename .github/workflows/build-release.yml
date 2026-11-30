@@ -34,20 +34,25 @@ jobs:
         run: |
           echo "$GOOGLE_SERVICES_JSON" > app/google-services.json
 
-      - name: Add release keystore from secret
-        env:
-          RELEASE_KEYSTORE_B64: ${{ secrets.RELEASE_KEYSTORE_B64 }}
+      - name: Generate release signing keystore
         run: |
-          if [ -n "$RELEASE_KEYSTORE_B64" ]; then
-            echo "$RELEASE_KEYSTORE_B64" | base64 -d > release-keystore.jks
-            echo "RELEASE_KEYSTORE=$PWD/release-keystore.jks" >> $GITHUB_ENV
-          fi
+          keytool -genkey -v \
+            -keystore release-keystore.jks \
+            -keyalg RSA \
+            -keysize 2048 \
+            -validity 10000 \
+            -alias pestcontrol \
+            -dname "CN=Pest Control CRM, OU=PestControl, O=PestControl, L=City, ST=State, C=US" \
+            -storepass PestControl123! \
+            -keypass PestControl123! \
+            -noprompt
 
       - name: Build release APK
         env:
-          RELEASE_STORE_PASSWORD: ${{ secrets.RELEASE_STORE_PASSWORD }}
-          RELEASE_KEY_ALIAS: ${{ secrets.RELEASE_KEY_ALIAS }}
-          RELEASE_KEY_PASSWORD: ${{ secrets.RELEASE_KEY_PASSWORD }}
+          RELEASE_KEYSTORE: ${{ github.workspace }}/release-keystore.jks
+          RELEASE_STORE_PASSWORD: PestControl123!
+          RELEASE_KEY_ALIAS: pestcontrol
+          RELEASE_KEY_PASSWORD: PestControl123!
         run: |
           gradle assembleRelease --no-daemon
 
